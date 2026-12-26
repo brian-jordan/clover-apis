@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fast checks on every commit: lint and formatting of the protos.
+set -e
+cd "$(git rev-parse --show-toplevel)"
+buf lint
+buf format --diff --exit-code
