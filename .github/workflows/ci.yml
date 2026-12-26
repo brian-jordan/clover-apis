@@ -11,15 +11,27 @@ permissions:
 jobs:
   buf:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets buf-action post its summary comment on pull requests.
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # The breaking check needs protos on the base branch to compare against.
+      - name: Check for protos on the base branch
+        id: base
+        if: github.event_name == 'pull_request'
+        run: |
+          if git ls-tree -r --name-only "origin/${{ github.event.pull_request.base.ref }}" | grep -q '\.proto$'; then
+            echo "has_protos=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: bufbuild/buf-action@v1
         with:
           lint: true
           format: true
-          breaking: ${{ github.event_name == 'pull_request' }}
+          breaking: ${{ steps.base.outputs.has_protos == 'true' }}
           breaking_against: ${{ github.event.repository.clone_url }}#format=git,branch=${{ github.event.pull_request.base.ref }}
           push: false
 
