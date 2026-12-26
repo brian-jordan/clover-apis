@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+package camera.v1;
+
+// How the pixels of an image are laid out in memory. Rows may be padded: see
+// FrameMetadata.stride.
+enum PixelFormat {
+  // Not a valid format. Readers should reject frames that use it.
+  PIXEL_FORMAT_UNSPECIFIED = 0;
+  // A full-size Y (brightness) plane followed by a half-size interleaved UV
+  // (color) plane that starts at offset stride * height. Width and height must
+  // be even.
+  PIXEL_FORMAT_NV12 = 1;
+  // 4 bytes per pixel in the order blue, green, red, unused.
+  PIXEL_FORMAT_BGRX = 2;
+}
+
+// Describes a camera frame. The pixel data is sent separately.
+message FrameMetadata {
+  // Chosen at random when the publisher starts, so frames can be told apart
+  // after a restart resets the sequence.
+  uint64 session_id = 1;
+
+  // Increases by one per captured frame. A gap means frames were dropped.
+  uint64 sequence = 2;
+
+  // Image size in pixels.
+  uint32 width = 3;
+  uint32 height = 4;
+
+  // Must not be PIXEL_FORMAT_UNSPECIFIED.
+  PixelFormat format = 5;
+
+  // Bytes from the start of one row to the start of the next, including any
+  // padding. For NV12 this applies to both planes.
+  uint32 stride = 6;
+
+  // When the frame was captured, in CLOCK_MONOTONIC nanoseconds.
+  uint64 capture_time_ns = 7;
+
+  // When the frame was published, in CLOCK_MONOTONIC nanoseconds.
+  uint64 publish_time_ns = 8;
+
+  // When the frame was published, in CLOCK_REALTIME nanoseconds since the Unix
+  // epoch. Must be set; 0 is invalid.
+  uint64 publish_wall_time_ns = 9;
+}
