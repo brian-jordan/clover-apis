@@ -5,7 +5,8 @@ Protobuf definitions shared between services.
 | Path | Contents |
 |---|---|
 | `proto/camera/v1/` | Camera frame metadata (`FrameMetadata`, `PixelFormat`) |
-| `rust/` | Rust crate generated from the protos with prost |
+| `Cargo.toml` | Rust crate manifest, at the root so the crate contains `proto/` |
+| `rust/` | Rust crate sources: generates types from the protos with prost |
 
 ## Using from Rust
 

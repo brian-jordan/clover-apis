@@ -1,0 +1,20 @@
+[package]
+name = "clover-apis"
+version = "0.1.0"
+edition = "2024"
+description = "Rust types generated from the clover-apis protobuf definitions"
+publish = false
+# The manifest is at the root so the crate contains proto/: cargo vendor and
+# Nix copy only the crate, and the build script needs the protos.
+build = "rust/build.rs"
+include = ["/proto/**/*.proto", "/rust/build.rs", "/rust/src/**"]
+
+[lib]
+path = "rust/src/lib.rs"
+
+[dependencies]
+prost = "0.14"
+
+[build-dependencies]
+prost-build = "0.14"
+protox = "0.10"
