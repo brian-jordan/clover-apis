@@ -23,6 +23,7 @@ mod tests {
             capture_time_ns: 3,
             publish_time_ns: 4,
             publish_wall_time_ns: 5,
+            frame_rate: 30,
         };
         let decoded = FrameMetadata::decode(metadata.encode_to_vec().as_slice()).unwrap();
         assert_eq!(metadata, decoded);

@@ -44,4 +44,7 @@ message FrameMetadata {
   // When the frame was published, in CLOCK_REALTIME nanoseconds since the Unix
   // epoch. Must be set; 0 is invalid.
   uint64 publish_wall_time_ns = 9;
+
+  // Configured capture rate, in frames per second. 0 means unset.
+  uint32 frame_rate = 10;
 }
