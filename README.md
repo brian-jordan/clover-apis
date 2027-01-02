@@ -5,6 +5,7 @@ Protobuf definitions shared between services.
 | Path | Contents |
 |---|---|
 | `proto/camera/v1/` | Camera frame metadata (`FrameMetadata`, `PixelFormat`) |
+| `proto/vision/v1/` | Objects found in a frame (`DetectedObjects`, `DetectedObject`, `BoundingBox`) |
 | `Cargo.toml` | Rust crate manifest, at the root so the crate contains `proto/` |
 | `rust/` | Rust crate sources: generates types from the protos with prost |
 
@@ -21,6 +22,11 @@ use clover_apis::camera::v1::{FrameMetadata, PixelFormat};
 
 The code is generated at build time by `rust/build.rs`, so nothing generated is
 committed and `protoc` is not needed.
+
+## Using from C++
+
+Point `protoc` at `proto/` in a checkout of this repo. visiond does this from
+its `CMakeLists.txt`, with the checkout in `CLOVER_APIS_DIR`.
 
 ## Development
 
