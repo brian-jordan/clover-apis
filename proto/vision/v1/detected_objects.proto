@@ -4,7 +4,7 @@ package vision.v1;
 
 // A rectangle in the image, as fractions of the image's width and height: 0 is
 // the left or top edge, 1 is the right or bottom edge. Multiply by the size of
-// any copy of the frame to get pixels.
+// any copy of the frame to get pixels. May fall slightly outside [0, 1].
 message BoundingBox {
   float x_min = 1;
   float y_min = 2;
@@ -17,7 +17,7 @@ message DetectedObject {
   BoundingBox box = 1;
 
   // What the object is, as numbered by the model's training data. For COCO
-  // models, 1 is a person.
+  // models, 1 is a person. 0 may be a valid class.
   uint32 class_id = 2;
 
   // Readable name of class_id, for example "person". Empty if unknown.
@@ -34,6 +34,7 @@ message DetectedObjects {
   // objects to it.
   uint64 session_id = 1;
   uint64 sequence = 2;
+  // CLOCK_MONOTONIC nanoseconds.
   uint64 capture_time_ns = 3;
 
   // When this message was published, in CLOCK_MONOTONIC nanoseconds.

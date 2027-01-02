@@ -25,8 +25,7 @@ committed and `protoc` is not needed.
 
 ## Using from C++
 
-Point `protoc` at `proto/` in a checkout of this repo. visiond does this from
-its `CMakeLists.txt`, with the checkout in `CLOVER_APIS_DIR`.
+Point `protoc` at `proto/` in a checkout of this repo.
 
 ## Development
 
